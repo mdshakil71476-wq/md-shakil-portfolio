@@ -46,3 +46,65 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* Matrix Digital Rain Animation */
+(() => {
+  const canvas = document.getElementById("matrix-bg");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const characters = "01アイウエオカキクケコサシスセソ";
+  const fontSize = 15;
+
+  let columns = 0;
+  let drops = [];
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    columns = Math.ceil(window.innerWidth / fontSize);
+    drops = Array.from(
+      { length: columns },
+      () => Math.random() * -50
+    );
+  }
+
+  function drawMatrix() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    ctx.fillStyle = "rgba(7, 17, 31, 0.08)";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#00ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const char = characters[
+        Math.floor(Math.random() * characters.length)
+      ];
+
+      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+
+      drops[i] += 0.45;
+    }
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(drawMatrix, 50);
+  }
+})();
