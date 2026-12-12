@@ -342,3 +342,17 @@ header, main, footer {
   position: relative;
   z-index: 1;
 }
+.typing-text {
+  color: #00e5ff;
+  min-height: 1.5em;
+  border-right: 3px solid #00e5ff;
+  display: inline-block;
+  padding-right: 5px;
+  animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    border-color: transparent;
+  }
+}
