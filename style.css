@@ -314,3 +314,15 @@ footer {
     box-shadow: 0 0 35px #00e5ff;
   }
 }
+
+/* Text animation */
+.text-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.text-reveal.text-show {
+  opacity: 1;
+  transform: translateY(0);
+}
