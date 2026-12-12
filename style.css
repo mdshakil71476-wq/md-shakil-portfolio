@@ -356,7 +356,9 @@ header, main, footer {
     border-color: transparent;
   }
 }
+/* ===== NEW COLOR ANIMATION ===== */
 
+/*
 /* 1. Animated Neon Background */
 body {
   background: linear-gradient(
@@ -419,3 +421,4 @@ h1 {
               0 0 25px #8a5cff;
   transform: translateY(-6px);
 }
+*/
