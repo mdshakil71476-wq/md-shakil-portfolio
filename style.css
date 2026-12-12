@@ -356,3 +356,66 @@ header, main, footer {
     border-color: transparent;
   }
 }
+
+/* 1. Animated Neon Background */
+body {
+  background: linear-gradient(
+    -45deg,
+    #050816,
+    #101b35,
+    #160d2d,
+    #071b2b
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. Animated Name */
+h1 {
+  background: linear-gradient(
+    90deg,
+    #00eaff,
+    #8a5cff,
+    #00ffae,
+    #00eaff
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textColor 5s linear infinite;
+}
+
+@keyframes textColor {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+/* 3. Glowing Buttons */
+.btn {
+  transition: all 0.4s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 0 12px #00eaff,
+              0 0 25px #8a5cff;
+  transform: translateY(-4px);
+}
+
+/* 4. Glowing Cards */
+.card {
+  border: 1px solid #00eaff;
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0 15px #00eaff,
+              0 0 25px #8a5cff;
+  transform: translateY(-6px);
+}
