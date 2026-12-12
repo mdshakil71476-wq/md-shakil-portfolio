@@ -1,94 +1,48 @@
 
-// Scroll reveal animation
-const sections = document.querySelectorAll(".section");
+document.addEventListener("DOMContentLoaded", () => {
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
+  // Animate all sections
+  const sections = document.querySelectorAll(".section");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
   });
-}, {
-  threshold: 0.15
-});
 
-sections.forEach((section) => {
-  section.classList.add("reveal");
-  observer.observe(section);
-});
-
-// Footer year
-const footer = document.querySelector("footer p");
-
-if (footer) {
-  footer.textContent =
-    `© ${new Date().getFullYear()} MD SHAKIL. All rights reserved.`;
-}
-
-// Smooth navigation
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.querySelector(".nav-links").classList.remove("active");
+  sections.forEach((section) => {
+    section.classList.add("reveal");
+    observer.observe(section);
   });
+
+  // Animate headings and paragraphs
+  const textElements = document.querySelectorAll(
+    ".section h2, .section h3, .section p, .section li, .item"
+  );
+
+  textElements.forEach((element, index) => {
+    element.classList.add("text-reveal");
+    element.style.transitionDelay = `${(index % 5) * 0.15}s`;
+  });
+
+  const textObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("text-show");
+        textObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  textElements.forEach((element) => {
+    textObserver.observe(element);
+  });
+
 });
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hero animation */
-.hero > * {
-  animation: fadeUp 1s ease both;
-}
-
-.hero h1 {
-  animation-delay: .2s;
-}
-
-.hero h2 {
-  animation-delay: .4s;
-}
-
-.hero p {
-  animation-delay: .6s;
-}
-
-.hero .btn {
-  animation-delay: .8s;
-}
-
-/* Scroll animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Glow effect */
-.logo span,
-.hero span {
-  text-shadow: 0 0 15px #00e5ff;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
