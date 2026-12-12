@@ -108,3 +108,46 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(drawMatrix, 50);
   }
 })();
+
+/* Typing Animation */
+const typingElement = document.querySelector(".typing-text");
+
+if (typingElement) {
+  const words = [
+    "Aspiring Cybersecurity Professional",
+    "Ethical Hacking Learner",
+    "Cybersecurity Enthusiast"
+  ];
+
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+
+    typingElement.textContent = currentWord.substring(0, charIndex);
+
+    if (!deleting) {
+      charIndex++;
+
+      if (charIndex > currentWord.length) {
+        deleting = true;
+        setTimeout(typeEffect, 1400);
+        return;
+      }
+    } else {
+      charIndex--;
+
+      if (charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 90);
+  }
+
+  typeEffect();
+}
